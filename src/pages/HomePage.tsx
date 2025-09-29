@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import "./App.css";
 import React from "react";
 import type { Todo } from "../types/todo.type";
 import { TodoService } from "../services/todo.service";
+import TodoForm from "../module/TodoForm";
 
 function HomePage() {
   // TODO theme hook
@@ -27,6 +27,7 @@ function HomePage() {
   return (
     <>
       <div></div>
+      <TodoForm />
       <div></div>
     </>
   );

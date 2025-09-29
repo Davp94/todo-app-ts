@@ -14,10 +14,10 @@ export class TodoService {
         // TODO add api call
         // await fetch("http://todoapp.site/todos")
         // await fetch("http://todoapp.site/todos-detail")
-        return this.todos;
+        return [...this.todos];
     }
 
-    public async createTodo(title: string): Promise<Todo> {
+    public static async createTodo(title: string): Promise<Todo> {
         const newTodo: Todo = {
             id: Date.now(),
             title,
@@ -26,23 +26,23 @@ export class TodoService {
         };
         // TODO add api call
         // await fetch("http://todoapp.site/todos")
+        this.todos.push(newTodo);
         return newTodo;
     }
 
-     public async updateTodo(id: number, title: string): Promise<Todo> {
-        const newTodo: Todo = {
-            id: Date.now(),
-            title,
-            completed: false,
-            createdAt: new Date().toISOString()
-        };
+     public static async updateTodo(id: number, title: string): Promise<Todo> {
+        const todoIndex = this.todos.findIndex(todo => todo.id === id);
+        if(todoIndex !== -1){
+            this.todos[todoIndex] = {...this.todos[todoIndex], title}
+            return this.todos[todoIndex];
+        }
+        throw new Error('Todo no encontrado')
         // TODO add api call
         // await fetch("http://todoapp.site/todos")
-        return newTodo;
     }
 
-     public async deleteTodo(id: number): Promise<void> {
-
+     public static async deleteTodo(id: number): Promise<void> {
+        this.todos = this.todos.filter(todo => todo.id !== id);
         // TODO add api call
         // await fetch("http://todoapp.site/todos")
     }

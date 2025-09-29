@@ -40,3 +40,15 @@
 .read-the-docs {
   color: #888;
 }
+
+.header {
+  max-width: 100%;
+}
+
+.header--light{
+  background-color: aliceblue;
+}
+
+.header--dark{
+  background-color: black;
+}

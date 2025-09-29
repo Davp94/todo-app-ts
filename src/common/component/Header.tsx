@@ -1,18 +1,20 @@
-import "./App.css";
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "../../hooks/useTheme";
+import { Link } from "react-router-dom";
 
 function Header() {
-  // TODO theme hook
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <>
-      <header>
-        <div>
-          <button>Todo App</button>
+      <header className={`header header--${theme}`}>
+        <div className="header__container">
+          <button >Todo App</button>
         </div>
         <nav>
-          <button>Inicio</button>
-          <button>Acerca De</button>
-          <button>icon cambio tema</button>
+          <Link to="/">Inicio</Link>
+          <Link to="/about">Acerca de</Link>
+          <button onClick={toggleTheme}>{theme === 'light' ? <Moon/> : <Sun/>}</button>
         </nav>
       </header>
     </>

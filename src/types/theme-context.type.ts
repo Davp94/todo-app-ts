@@ -1,4 +1,4 @@
-export interface ThemeContext {
+export interface ThemeContextType {
     theme: 'light' | 'dark';
     toggleTheme: () => void;
 }
