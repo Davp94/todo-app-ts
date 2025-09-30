@@ -30,10 +30,10 @@ export class TodoService {
         return newTodo;
     }
 
-     public static async updateTodo(id: number, title: string): Promise<Todo> {
+     public static async updateTodo(id: number, title: string, completed: boolean): Promise<Todo> {
         const todoIndex = this.todos.findIndex(todo => todo.id === id);
         if(todoIndex !== -1){
-            this.todos[todoIndex] = {...this.todos[todoIndex], title}
+            this.todos[todoIndex] = {...this.todos[todoIndex], title, completed}
             return this.todos[todoIndex];
         }
         throw new Error('Todo no encontrado')

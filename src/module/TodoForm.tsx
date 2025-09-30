@@ -1,35 +1,31 @@
 import { useEffect, useState } from "react";
 import React from "react";
 import { useTheme } from "../hooks/useTheme";
-import { Plus } from "lucide-react";
+import { Clock, Plus } from "lucide-react";
 import { TodoService } from "../services/todo.service";
 import type { Todo } from "../types/todo.type";
-
-function TodoForm() {
-  const [todos, setTodos] = useState<Todo[]>([]);
+interface TodoFormProps {
+  onAdd: (title: string) => void;
+  isLoading: boolean;
+}
+function TodoForm({onAdd, isLoagind}: TodoFormProps) {
   const [title, setTitle] = useState("");
   const { theme } = useTheme();
 
   const handleSubmit = (e:React.FormEvent) => {
     e.preventDefault();
     if(title.trim()){
-      console.log('CREATING TODO')
-      TodoService.createTodo(title);
+      onAdd(title.trim())
+      setTitle('')
     }
   }
 
-  useEffect(()=>{
-    const getTodos = async () => {
-      const todos: Todo[] = await TodoService.getAllTodos();
-      setTodos(todos);
-    }
-    getTodos();
-  },[])
   return (
     <>
-      <div>
-        <div>
-            <input type="text" 
+      <div className={`todo-form todo-form--${theme}`}>
+        <div className="todo-form__group">
+            <input type="text"
+            className="todo-form__input"
             value={title} 
             onChange={(e)=>setTitle(e.target.value)}
             placeholder="Agrerar nueva tarea ..."
@@ -38,9 +34,11 @@ function TodoForm() {
             />
             <button 
             type="button"
-            onClick={handleSubmit}><Plus/></button>
+            className="todo-form__submit"
+            onClick={handleSubmit}>
+              {isLoagind ? <Clock/> : <Plus />}
+            </button>
         </div>
-        {JSON.stringify(todos)}
       </div>
     </>
   );
